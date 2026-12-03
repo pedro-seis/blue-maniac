@@ -1,0 +1,11 @@
+{
+  "name": "Blue Maniac",
+  "description": "AMOLED black with vibrant blue. 5 color schemes, in-app scheme switcher, cover-driven accent and an extreme AMOLED mode.",
+  "preview": "preview.png",
+  "readme": "README.md",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "include": ["https://cdn.jsdelivr.net/gh/pedro-seis/blue-maniac@v1.0.0/theme.js"],
+  "authors": [{ "name": "pedro-seis", "url": "https://github.com/pedro-seis" }],
+  "tags": ["dark", "amoled", "blue", "black"]
+}

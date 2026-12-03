@@ -1,0 +1,288 @@
+/* ==========================================================
+   Blue Maniac — AMOLED black + vibrant blue for Spotify
+   A Spicetify theme. Every color derives from the active scheme
+   (color.ini / avatar menu), so switching schemes recolors it all.
+   Font: Inter. For Spotify's default font, delete the @import line
+   and the font-family rule under "Typography".
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* ---------- Tokens ---------- */
+:root {
+  --bm:          var(--spice-button, #0088f9);
+  --bm-light:    var(--spice-button-active, #33a0ff);
+  --bm-press:    color-mix(in srgb, var(--bm) 70%, #000);   /* pressed */
+  --bm-select:   color-mix(in srgb, var(--bm) 30%, #000);   /* selected */
+  --bm-deep:     color-mix(in srgb, var(--bm) 14%, #000);   /* deep tinted surfaces */
+  --bm-text:     color-mix(in srgb, var(--bm) 40%, #fff);   /* light accent text */
+  --bm-grad-end: var(--bm-light);
+  --bm-on:       #ffffff;                                   /* icon/text on top of the accent */
+  --bm-soft:     rgba(var(--spice-rgb-button, 0, 136, 249), 0.12);
+  --bm-line:     rgba(var(--spice-rgb-button, 0, 136, 249), 0.18);
+  --bm-glow:     rgba(var(--spice-rgb-button, 0, 136, 249), 0.35);
+  --bm-font:     "Inter", var(--encore-body-font-stack, "Circular Std"), system-ui, sans-serif;
+}
+/* Modern engines: the progress-bar gradient shifts hue, and the icon on top of
+   the accent turns black when the accent is light (Neon Cyan, Turquoise). */
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --bm-grad-end: oklch(from var(--bm) l c calc(h - 35));
+    --bm-on: oklch(from var(--bm) clamp(0, (0.72 - l) * 1000, 1) 0 h);
+  }
+}
+
+/* ---------- Typography ---------- */
+body, .encore-dark-theme { font-family: var(--bm-font); }
+
+/* ---------- Pure black surfaces ---------- */
+html, body, .Root, .Root__top-container,
+.Root__nav-bar, .Root__now-playing-bar, .Root__right-sidebar,
+.main-nowPlayingBar-container, .main-topBar-container,
+.main-yourLibraryX-libraryContainer, .main-navBar-navBar,
+.main-view-container, .main-view-container__scroll-node-child {
+  background: #000 !important;
+}
+
+/* Cover-colored header / action-bar layers -> flat (Spotify paints them inline) */
+.main-entityHeader-background,
+.main-entityHeader-backgroundColor,
+.main-entityHeader-overlay,
+.main-actionBarBackground-background,
+.playlist-playlist-actionBarBackground-background,
+.x-actionBarBackground-background,
+.x-entityHeader-overlay,
+.under-main-view,
+.main-home-homeHeader,
+.main-home-content::before {
+  background: none !important;
+  --bgColor: transparent !important;
+}
+.main-view-container div:empty[style*="background-color"],
+.main-view-container div:empty[style*="background-image"] {
+  background: none !important;
+}
+
+/* Sticky top bar (play + title while scrolling a playlist): black */
+.main-topBar-background,
+.main-topBar-overlay {
+  background: #000 !important;
+  border-bottom: 1px solid var(--bm-line);
+}
+
+/* Thin frame around the main panel */
+.Root__main-view {
+  background: #000 !important;
+  border: 1px solid var(--bm-line);
+  border-radius: 12px;
+}
+
+/* ---------- Sidebar ---------- */
+.main-navBar-navBar,
+.main-yourLibraryX-libraryContainer { border-right: 1px solid var(--bm-line); }
+.main-yourLibraryX-listItem:hover,
+.main-rootlist-rootlistItem:hover { background: var(--bm-soft) !important; }
+.main-navBar-navBarLink:hover,
+.main-navBar-navBarLink.active,
+.main-navBar-navBarLinkActive { color: var(--bm-light) !important; }
+
+/* ---------- Cards ---------- */
+.main-card-card {
+  background: var(--spice-card, #080c12) !important;
+  border: 1px solid transparent;
+  transition: background-color .25s, border-color .25s, box-shadow .25s, transform .25s;
+}
+.main-card-card:hover {
+  background: var(--spice-highlight, #0a1624) !important;
+  border-color: color-mix(in srgb, var(--bm) 40%, transparent);
+  box-shadow: 0 0 24px var(--bm-glow);
+  transform: translateY(-2px);
+}
+
+/* ---------- Play button ----------
+   Not painted here: Spotify draws its color on an inner <span>, and its
+   color comes from the .encore-bright-accent-set tokens (see below). */
+[data-testid="play-button"]:hover { filter: brightness(1.15); }
+
+/* ---------- Progress & volume bars (gradient) ---------- */
+.x-progressBar-fillColor,
+.progress-bar__fg {
+  background: linear-gradient(90deg, var(--bm), var(--bm-grad-end)) !important;
+  box-shadow: 0 0 10px var(--bm-glow);
+}
+.progress-bar:hover .x-progressBar-fillColor,
+.progress-bar:hover .progress-bar__fg,
+.x-progressBar-sliderArea:hover .x-progressBar-fillColor {
+  background: linear-gradient(90deg, var(--bm-light), var(--bm-grad-end)) !important;
+}
+.progress-bar { --fg-color: var(--bm); }
+
+/* ---------- Active toggles (shuffle, repeat, like) ---------- */
+.main-shuffleButton-button.main-shuffleButton-enabled,
+.main-repeatButton-button.main-repeatButton-enabled,
+.control-button--active,
+.control-button-heart[aria-checked="true"] { color: var(--bm-light) !important; }
+.main-shuffleButton-button.main-shuffleButton-enabled::after,
+.main-repeatButton-button.main-repeatButton-enabled::after,
+.control-button--active-dot::after { background-color: var(--bm-light) !important; }
+
+/* ---------- Track lists ---------- */
+.main-trackList-trackListRow:hover { background: var(--bm-soft) !important; }
+.main-trackList-rowTitle.main-trackList-active,
+.main-trackList-active .main-trackList-rowTitle {
+  color: var(--bm-light) !important;
+  text-shadow: 0 0 12px var(--bm-glow);
+}
+.main-trackList-trackListRow:has(.main-trackList-active) {
+  box-shadow: inset 3px 0 0 var(--bm);
+  background: var(--bm-soft);
+}
+
+/* ---------- Search & inputs ---------- */
+input[data-testid="search-input"],
+.x-searchInput-searchInputInput {
+  background: var(--spice-card, #080c12) !important;
+  border: 1px solid var(--bm-line) !important;
+}
+input[data-testid="search-input"]:focus,
+.x-searchInput-searchInputInput:focus {
+  border-color: var(--bm) !important;
+  box-shadow: 0 0 0 3px var(--bm-glow);
+}
+.x-filterBox-filterInput:focus-within { border-color: var(--bm) !important; }
+
+/* ---------- Chips ---------- */
+[data-encore-id="chip"][aria-checked="true"] {
+  background: var(--bm) !important;
+  color: var(--bm-on, #fff) !important;
+}
+
+/* ---------- Menus & modals ---------- */
+.main-contextMenu-menu,
+.main-contextMenu-menuItem,
+.GenericModal > div,
+.main-rightClickMenu-menu {
+  background: color-mix(in srgb, var(--bm) 4%, #000) !important;
+  border: 1px solid var(--bm-line);
+}
+.main-contextMenu-menuItemButton:hover,
+.main-contextMenu-menuItemButton:focus { background: var(--bm-soft) !important; }
+
+/* ---------- Now-playing cover ---------- */
+[data-testid="now-playing-widget"] img,
+.main-nowPlayingWidget-coverArt img {
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--bm-line), 0 6px 24px var(--bm-glow);
+}
+
+/* ---------- Scrollbar, selection, links ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--spice-misc, #14283d); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bm); }
+::selection { background: var(--bm); color: var(--bm-on, #fff); }
+a:hover { color: var(--bm-light); }
+
+/* ==========================================================
+   Spotify green -> scheme accent (normal / hover / pressed)
+   .encore-bright-accent-set carries literal greens (#1ed760 normal,
+   #3be477 hover, #1abc54 pressed). We override its TOKENS, not the
+   background, so icon wrappers never get a colored box.
+   ========================================================== */
+.encore-bright-accent-set {
+  --background-base:      var(--bm);
+  --background-highlight: var(--bm-light);   /* hover */
+  --background-press:     var(--bm-press);   /* pressed */
+  --text-base:            var(--bm-on, #fff);
+  --essential-base:       var(--bm-on, #fff);
+}
+.encore-dark-theme, :root {
+  --essential-bright-accent: var(--bm);
+  --text-bright-accent:      var(--bm-light);
+  --background-tinted-base:      var(--spice-highlight, #0a1624);
+  --background-tinted-highlight: var(--spice-highlight-elevated, #0f2036);
+  --background-tinted-press:     var(--bm-select);
+}
+/* every color set redefines the accent tokens, so override them in all of them */
+[class*="encore-"][class*="-set"] {
+  --essential-bright-accent: var(--bm);
+  --text-bright-accent:      var(--bm-light);
+}
+/* buttons over cover art ("Add", "Name & details", ...): translucent accent */
+.encore-over-media-set {
+  --background-base:      rgba(var(--spice-rgb-button, 0, 136, 249), 0.16);
+  --background-highlight: rgba(var(--spice-rgb-button, 0, 136, 249), 0.28);
+  --background-press:     rgba(var(--spice-rgb-button, 0, 136, 249), 0.10);
+}
+
+/* Selected / pressed = deep accent */
+.main-yourLibraryX-listItem[aria-selected="true"],
+.main-trackList-selected,
+.main-trackList-trackListRow[aria-selected="true"],
+.main-navBar-navBarLinkActive { background: var(--bm-select) !important; }
+.main-yourLibraryX-listItem:active,
+.main-trackList-trackListRow:active,
+.main-card-card:active { background: var(--bm-press) !important; }
+
+/* ---------- Verified badge & leftover greens ---------- */
+.artist-artistVerifiedBadge-badge svg,
+.artist-artistVerifiedBadge-badge svg path,
+svg[data-bm-verified],
+svg[data-bm-verified] path,
+svg[data-bm-verified] circle { fill: var(--bm) !important; }
+/* the check mark (last path) uses the on-accent color */
+.artist-artistVerifiedBadge-badge svg path:last-of-type:not(:only-of-type),
+svg[data-bm-verified] path:last-of-type:not(:only-of-type) { fill: var(--bm-on, #fff) !important; }
+/* SVGs with a hard-coded green fill/stroke attribute */
+svg [fill="#1ed760" i], svg[fill="#1ed760" i],
+svg [fill="#1db954" i], svg[fill="#1db954" i],
+svg [fill="#3be477" i], svg[fill="#3be477" i] { fill: var(--bm) !important; }
+svg [stroke="#1ed760" i], svg[stroke="#1ed760" i],
+svg [stroke="#1db954" i], svg[stroke="#1db954" i] { stroke: var(--bm) !important; }
+
+/* ==========================================================
+   Full-screen lyrics (Spotify sets these variables inline)
+   ========================================================== */
+[style*="--lyrics-color-background"] {
+  --lyrics-color-background: var(--bm-deep) !important;
+  --lyrics-color-active:     #ffffff !important;
+  --lyrics-color-inactive:   color-mix(in srgb, var(--bm) 55%, #000) !important;
+  --lyrics-color-passed:     color-mix(in srgb, var(--bm) 40%, #000) !important;
+  --lyrics-color-messaging:  var(--bm-text) !important;
+}
+
+/* ==========================================================
+   "Lyrics preview" card (Now Playing panel) — tagged by theme.js
+   ========================================================== */
+[data-bm-lyrics] {
+  background: var(--bm-select) !important;
+  border: 1px solid var(--bm-line);
+  --lyrics-color-background: var(--bm-select) !important;
+  --lyrics-color-active:     var(--bm-text) !important;
+  --lyrics-color-inactive:   color-mix(in srgb, var(--bm) 60%, #000) !important;
+  --lyrics-color-passed:     color-mix(in srgb, var(--bm) 60%, #000) !important;
+}
+[data-bm-lyrics] * { color: var(--bm-text) !important; }
+[data-bm-lyrics] [data-bm-title] { color: #fff !important; }
+[data-bm-lyrics] [style*="gradient"] {
+  background-image: linear-gradient(to bottom, transparent, var(--bm-select)) !important;
+}
+/* buttons inside the card ("Show more"): native fill, dark text */
+[data-bm-lyrics] button,
+[data-bm-lyrics] button * { color: var(--bm-select) !important; }
+
+/* ==========================================================
+   Extreme AMOLED (avatar menu): no glow, shadows or frames
+   ========================================================== */
+html[data-bm-extreme] *,
+html[data-bm-extreme] *::before,
+html[data-bm-extreme] *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html[data-bm-extreme] .Root__main-view,
+html[data-bm-extreme] .main-navBar-navBar,
+html[data-bm-extreme] .main-yourLibraryX-libraryContainer,
+html[data-bm-extreme] [data-bm-lyrics],
+html[data-bm-extreme] .main-card-card:hover { border-color: transparent !important; }
+html[data-bm-extreme] .main-card-card { background: #000 !important; }
+html[data-bm-extreme] .main-card-card:hover { transform: none; }
